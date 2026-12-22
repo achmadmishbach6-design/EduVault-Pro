@@ -17,7 +17,7 @@ const FALLBACK_DATA = {
       title: "Modul Ajar Ekonomi Lengkap Fase E",
       category: "Modul Ajar",
       grade: "SMA Kelas X",
-      url: "https://drive.google.com/",
+      url: "",
       desc: "File .docx siap edit lengkap dengan LKPD dan asesmen."
     }
   ]
