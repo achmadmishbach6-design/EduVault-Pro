@@ -1,6 +1,8 @@
 const ADMIN_USER = "zeeo";
 const ADMIN_PASS = "admin1234"; // Ganti sebelum upload; tetap terlihat di source statis GitHub Pages
 
+const STORAGE_KEY = "eduvault_draft_catalog";
+
 let catalog = {
   whatsapp: "6282371729760",
   adminName: "Zeeo",
@@ -29,18 +31,70 @@ async function initDashboard() {
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("dashboardScreen").classList.remove("hidden");
 
-  const draft = JSON.parse(localStorage.getItem("eduvault_draft_catalog") || "null");
-  if (draft && Array.isArray(draft.items)) {
+  const draft = parseCatalogSafe(localStorage.getItem(STORAGE_KEY));
+  if (draft) {
     catalog = draft;
   } else {
     try {
       const res = await fetch(`./data/items.json?v=${Date.now()}`, { cache: "no-store" });
-      if (res.ok) catalog = await res.json();
+      if (res.ok) {
+        const fetched = parseCatalogSafe(await res.text());
+        if (fetched) catalog = fetched;
+      }
     } catch (_) {}
   }
 
-  document.getElementById("waInput").value = catalog.whatsapp || "6282371729760";
+  syncInputsFromCatalog();
   renderTable();
+  setStatus("Siap. Perubahan tersimpan otomatis di browser (draft lokal).");
+}
+
+function parseCatalogSafe(raw) {
+  if (!raw) return null;
+  try {
+    const data = typeof raw === "string" ? JSON.parse(raw) : raw;
+    if (!data || !Array.isArray(data.items)) return null;
+    return {
+      whatsapp: String(data.whatsapp || "6282371729760").replace(/\D/g, "") || "6282371729760",
+      adminName: String(data.adminName || "Zeeo").trim() || "Zeeo",
+      items: data.items.map((item, idx) => ({
+        id: Number(item.id) || Date.now() + idx,
+        type: item.type === "video" ? "video" : "doc",
+        category: String(item.category || "Modul Ajar").trim(),
+        title: String(item.title || "").trim(),
+        grade: String(item.grade || "").trim(),
+        url: String(item.url || "").trim(),
+        desc: String(item.desc || "").trim()
+      }))
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+function syncInputsFromCatalog() {
+  const waEl = document.getElementById("waInput");
+  const nameEl = document.getElementById("adminNameInput");
+  if (waEl) waEl.value = catalog.whatsapp || "6282371729760";
+  if (nameEl) nameEl.value = catalog.adminName || "Zeeo";
+}
+
+function saveCatalogMeta() {
+  const waEl = document.getElementById("waInput");
+  const nameEl = document.getElementById("adminNameInput");
+  catalog.whatsapp = (waEl ? waEl.value : catalog.whatsapp).replace(/\D/g, "") || "6282371729760";
+  catalog.adminName = (nameEl && nameEl.value.trim()) || "Zeeo";
+  persistDraft("Pengaturan admin disimpan ke draft lokal.");
+}
+
+function persistDraft(message) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(catalog));
+  if (message) setStatus(message);
+}
+
+function setStatus(msg) {
+  const el = document.getElementById("adminStatus");
+  if (el) el.textContent = msg;
 }
 
 function logout() {
@@ -58,6 +112,7 @@ function escapeText(str) {
 
 function renderTable() {
   const tbody = document.getElementById("adminTableBody");
+  if (!tbody) return;
   tbody.innerHTML = "";
 
   (catalog.items || []).forEach((item) => {
@@ -83,8 +138,7 @@ function renderTable() {
 
 function saveItem(e) {
   e.preventDefault();
-  catalog.whatsapp = document.getElementById("waInput").value.replace(/\D/g, "") || "6282371729760";
-  catalog.adminName = catalog.adminName || "Zeeo";
+  saveCatalogMeta();
 
   const editId = document.getElementById("editId").value;
   const row = {
@@ -97,13 +151,18 @@ function saveItem(e) {
     desc: document.getElementById("itemDesc").value.trim()
   };
 
+  if (!row.title || !row.url) {
+    alert("Judul dan URL wajib diisi.");
+    return;
+  }
+
   if (editId) {
     catalog.items = catalog.items.map((i) => (Number(i.id) === Number(editId) ? row : i));
   } else {
     catalog.items.unshift(row);
   }
 
-  localStorage.setItem("eduvault_draft_catalog", JSON.stringify(catalog));
+  persistDraft(editId ? "Item diperbarui di draft lokal." : "Item baru ditambahkan ke draft lokal.");
   resetForm();
   renderTable();
 }
@@ -123,7 +182,7 @@ function editItem(id) {
 
 function deleteItem(id) {
   catalog.items = catalog.items.filter((i) => Number(i.id) !== Number(id));
-  localStorage.setItem("eduvault_draft_catalog", JSON.stringify(catalog));
+  persistDraft("Item dihapus dari draft lokal.");
   renderTable();
 }
 
@@ -134,7 +193,7 @@ function resetForm() {
 }
 
 function downloadJson() {
-  catalog.whatsapp = document.getElementById("waInput").value.replace(/\D/g, "") || "6282371729760";
+  saveCatalogMeta();
   const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -142,62 +201,40 @@ function downloadJson() {
   a.download = "items.json";
   a.click();
   URL.revokeObjectURL(url);
+  setStatus("File items.json diunduh. Upload ke data/items.json untuk publikasi.");
 }
 
-async function commitToGitHub() {
-  catalog.whatsapp = document.getElementById("waInput").value.replace(/\D/g, "") || "6282371729760";
-  const owner = document.getElementById("ghOwner").value.trim();
-  const repo = document.getElementById("ghRepo").value.trim();
-  const branch = document.getElementById("ghBranch").value.trim() || "main";
-  const token = document.getElementById("ghToken").value.trim();
+async function importJsonFile(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const text = await file.text();
+  importJsonString(text);
+  event.target.value = "";
+}
 
-  if (!owner || !repo || !token) {
-    alert("Lengkapi Owner, Repo, dan Token.");
+function importJsonTextarea() {
+  const area = document.getElementById("bulkJsonInput");
+  if (!area || !area.value.trim()) {
+    alert("Tempel JSON katalog terlebih dahulu.");
     return;
   }
+  importJsonString(area.value);
+}
 
-  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data/items.json`;
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: "application/vnd.github+json"
-  };
-
-  let sha;
-  const current = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers, cache: "no-store" });
-  if (current.ok) {
-    const currentJson = await current.json();
-    sha = currentJson.sha;
-  } else if (current.status !== 404) {
-    const errBody = await current.json().catch(() => ({}));
-    alert(`Gagal cek file (${current.status}): ${errBody.message || "Cek token, owner, repo, dan branch."}`);
+function importJsonString(rawText) {
+  const parsed = parseCatalogSafe(rawText);
+  if (!parsed) {
+    alert("Format JSON tidak valid. Pastikan ada properti items (array).");
     return;
   }
+  catalog = parsed;
+  syncInputsFromCatalog();
+  persistDraft(`Berhasil impor ${catalog.items.length} item ke draft lokal.`);
+  renderTable();
+}
 
-  const jsonBytes = new TextEncoder().encode(JSON.stringify(catalog, null, 2));
-  let binary = "";
-  jsonBytes.forEach((b) => {
-    binary += String.fromCharCode(b);
-  });
-  const content = btoa(binary);
-
-  const payload = {
-    message: "chore: update EduVault catalog",
-    content,
-    branch
-  };
-  if (sha) payload.sha = sha;
-
-  const put = await fetch(apiUrl, {
-    method: "PUT",
-    headers: { ...headers, "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-
-  const putBody = await put.json().catch(() => ({}));
-  if (put.ok) {
-    localStorage.removeItem("eduvault_draft_catalog");
-    alert("Berhasil push data/items.json. Tunggu rebuild / update cache.");
-  } else {
-    alert(`Gagal push (${put.status}): ${putBody.message || "Cek izin Contents (Read & write) pada token."}`);
-  }
+function clearDraftCatalog() {
+  if (!confirm("Hapus draft lokal dan muat ulang data/items.json dari server?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
 }
