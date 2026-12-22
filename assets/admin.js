@@ -98,7 +98,7 @@ function saveItem(e) {
   };
 
   if (editId) {
-    catalog.items = catalog.items.map((i) => (i.id === Number(editId) ? row : i));
+    catalog.items = catalog.items.map((i) => (Number(i.id) === Number(editId) ? row : i));
   } else {
     catalog.items.unshift(row);
   }
@@ -109,7 +109,7 @@ function saveItem(e) {
 }
 
 function editItem(id) {
-  const item = catalog.items.find((i) => i.id === id);
+  const item = catalog.items.find((i) => Number(i.id) === Number(id));
   if (!item) return;
   document.getElementById("editId").value = item.id;
   document.getElementById("itemType").value = item.type;
@@ -122,7 +122,7 @@ function editItem(id) {
 }
 
 function deleteItem(id) {
-  catalog.items = catalog.items.filter((i) => i.id !== id);
+  catalog.items = catalog.items.filter((i) => Number(i.id) !== Number(id));
   localStorage.setItem("eduvault_draft_catalog", JSON.stringify(catalog));
   renderTable();
 }
@@ -156,14 +156,22 @@ async function commitToGitHub() {
     return;
   }
 
-  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data/items.json`;
+  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data/items.json`;
   const headers = {
     Authorization: `Bearer ${token}`,
     Accept: "application/vnd.github+json"
   };
 
-  const current = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
-  const sha = current.ok ? (await current.json()).sha : undefined;
+  let sha;
+  const current = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers, cache: "no-store" });
+  if (current.ok) {
+    const currentJson = await current.json();
+    sha = currentJson.sha;
+  } else if (current.status !== 404) {
+    const errBody = await current.json().catch(() => ({}));
+    alert(`Gagal cek file (${current.status}): ${errBody.message || "Cek token, owner, repo, dan branch."}`);
+    return;
+  }
 
   const jsonBytes = new TextEncoder().encode(JSON.stringify(catalog, null, 2));
   let binary = "";
@@ -172,20 +180,24 @@ async function commitToGitHub() {
   });
   const content = btoa(binary);
 
+  const payload = {
+    message: "chore: update EduVault catalog",
+    content,
+    branch
+  };
+  if (sha) payload.sha = sha;
+
   const put = await fetch(apiUrl, {
     method: "PUT",
     headers: { ...headers, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      message: "chore: update EduVault catalog",
-      content,
-      branch,
-      sha
-    })
+    body: JSON.stringify(payload)
   });
 
-  alert(
-    put.ok
-      ? "Berhasil push data/items.json. Tunggu rebuild GitHub Pages."
-      : "Gagal push. Cek izin Contents (Read & write) pada token."
-  );
+  const putBody = await put.json().catch(() => ({}));
+  if (put.ok) {
+    localStorage.removeItem("eduvault_draft_catalog");
+    alert("Berhasil push data/items.json. Tunggu rebuild / update cache.");
+  } else {
+    alert(`Gagal push (${put.status}): ${putBody.message || "Cek izin Contents (Read & write) pada token."}`);
+  }
 }
