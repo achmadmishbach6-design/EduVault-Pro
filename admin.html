@@ -5,156 +5,286 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel — EduVault Pro</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    body { font-family: "Plus Jakarta Sans", sans-serif; }
-  </style>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen">
-  <!-- Layar Login Admin -->
-  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-8 max-w-sm w-full shadow-2xl">
+<body class="min-h-screen bg-slate-950 text-slate-100 font-sans">
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center px-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
       <div class="text-center mb-6">
-        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-lg">
-          <i class="fa-solid fa-shield-halved text-2xl"></i>
+        <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-shield-halved"></i>
         </div>
-        <h1 class="text-xl font-extrabold text-white">EduVault Admin</h1>
-        <p class="text-xs text-slate-400 mt-1">Gerbang UI lokal (bukan autentikasi server)</p>
+        <h1 class="text-2xl font-extrabold text-white">EduVault Pro Admin</h1>
+        <p class="text-xs text-slate-400 mt-1">Kelola katalog tanpa ribet token GitHub</p>
       </div>
+
       <form onsubmit="handleLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Username</label>
-          <input type="text" id="loginUser" required autocomplete="username"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input
+            id="loginUser"
+            type="text"
+            required
+            placeholder="zeeo"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500"
+          />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">PIN / Password</label>
-          <input type="password" id="loginPass" required autocomplete="current-password"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+          <input
+            id="loginPass"
+            type="password"
+            required
+            placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500"
+          />
         </div>
-        <p id="loginErr" class="text-xs text-red-400 hidden"></p>
-        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm text-white transition">
-          Masuk Dashboard
+        <p id="loginErr" class="hidden text-xs text-red-400 font-medium"></p>
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition"
+        >
+          Masuk ke Dasbor
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Dashboard Admin -->
-  <div id="dashboardScreen" class="hidden min-h-screen flex flex-col">
-    <header class="bg-slate-800 border-b border-slate-700 px-6 py-4 flex flex-wrap gap-3 justify-between items-center">
+  <!-- DASHBOARD SCREEN -->
+  <div id="dashboardScreen" class="hidden max-w-6xl mx-auto px-4 py-8">
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800 mb-6">
       <div>
-        <h1 class="font-bold text-white text-base">
-          <i class="fa-solid fa-shield-halved text-emerald-400 mr-2"></i>EduVault Admin Panel
-        </h1>
-        <p class="text-[11px] text-slate-400">
-          Publikasi ke GitHub Pages via <span class="text-amber-400 font-semibold">data/items.json</span>
+        <h1 class="text-2xl font-extrabold text-white">Dasbor Admin EduVault Pro</h1>
+        <p id="adminStatus" class="text-xs text-emerald-400 mt-1">
+          Siap. Perubahan tersimpan otomatis di browser (draft lokal).
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="downloadJson()" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
-          <i class="fa-solid fa-file-export mr-1"></i> Download items.json
-        </button>
-        <a href="./index.html" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold transition">
-          Lihat Web User
+        <a
+          href="./index.html"
+          target="_blank"
+          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700"
+        >
+          <i class="fa-solid fa-eye mr-1.5"></i>Lihat Web
         </a>
-        <button onclick="logout()" class="px-3.5 py-2 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white text-xs font-bold transition">
+        <button
+          onclick="downloadJson()"
+          class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white"
+        >
+          <i class="fa-solid fa-download mr-1.5"></i>Download items.json
+        </button>
+        <button
+          onclick="logout()"
+          class="px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/30 text-xs font-semibold text-red-300 border border-red-500/30"
+        >
           Keluar
         </button>
       </div>
     </header>
 
-    <main class="max-w-7xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-8 flex-grow">
-      <!-- Form & Tabel Konten -->
-      <div class="lg:col-span-2 bg-slate-800 border border-slate-700 rounded-2xl p-6">
-        <h2 class="font-bold text-lg text-white mb-4">Kelola Video & Perangkat Ajar</h2>
-        <form id="itemForm" onsubmit="saveItem(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-          <input type="hidden" id="editId" />
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Tipe</label>
-            <select id="itemType" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm">
-              <option value="video">Video YouTube (Gratis)</option>
-              <option value="doc">Perangkat Ajar (Premium)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Kategori</label>
-            <select id="itemCategory" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm">
-              <option value="Story Book">Story Book</option>
-              <option value="Media Ajar">Media Ajar</option>
-              <option value="TP & ATP">TP & ATP</option>
-              <option value="Modul Ajar">Modul Ajar</option>
-              <option value="Asesmen / KKTP">Asesmen / KKTP</option>
-            </select>
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs text-slate-400 mb-1">Judul</label>
-            <input type="text" id="itemTitle" required class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Jenjang / Kelas</label>
-            <input type="text" id="itemGrade" required placeholder="SD / SMP / SMA Fase E"
-              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Link URL</label>
-            <input type="url" id="itemUrl" required placeholder="https://..."
-              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs text-slate-400 mb-1">Deskripsi</label>
-            <textarea id="itemDesc" rows="2" required class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm"></textarea>
-          </div>
-          <div class="sm:col-span-2 flex gap-2">
-            <button type="submit" id="saveBtn" class="flex-grow py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm transition">
-              Simpan Draft
-            </button>
-            <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm font-semibold transition">
-              Reset
-            </button>
-          </div>
-        </form>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead class="text-slate-400 border-b border-slate-700">
-              <tr>
-                <th class="pb-2">Judul</th>
-                <th class="pb-2">Tipe</th>
-                <th class="pb-2 text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="adminTableBody" class="divide-y divide-slate-700/50"></tbody>
-          </table>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- KOLOM KIRI: FORM ITEM -->
+      <section class="lg:col-span-1 space-y-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <h2 class="text-sm font-bold text-white mb-4">Tambah / Edit Konten</h2>
+          <form id="itemForm" onsubmit="saveItem(event)" class="space-y-3">
+            <input id="editId" type="hidden" />
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Tipe</label>
+              <select
+                id="itemType"
+                class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white"
+              >
+                <option value="video">Video YouTube (Gratis)</option>
+                <option value="doc">Perangkat Ajar (Premium)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Kategori</label>
+              <select
+                id="itemCategory"
+                class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white"
+              >
+                <option value="Modul Ajar">Modul Ajar</option>
+                <option value="TP / ATP">TP / ATP</option>
+                <option value="Story Book">Story Book</option>
+                <option value="Video Materi">Video Materi</option>
+                <option value="LKPD & Asesmen">LKPD & Asesmen</option>
+                <option value="Media Interaktif">Media Interaktif</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Judul</label>
+              <input
+                id="itemTitle"
+                type="text"
+                required
+                placeholder="Contoh: Modul Ajar Ekonomi Fase E"
+                class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Jenjang / Kelas</label>
+              <input
+                id="itemGrade"
+                type="text"
+                required
+                placeholder="Contoh: SMA Kelas X"
+                class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">URL (YouTube / Google Drive)</label>
+              <input
+                id="itemUrl"
+                type="url"
+                required
+                placeholder="https://..."
+                class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Deskripsi Singkat</label>
+              <textarea
+                id="itemDesc"
+                rows="3"
+                placeholder="Ringkasan isi perangkat atau video..."
+                class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white"
+              ></textarea>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button
+                id="saveBtn"
+                type="submit"
+                class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white"
+              >
+                Simpan Draft
+              </button>
+              <button
+                type="button"
+                onclick="resetForm()"
+                class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700"
+              >
+                Batal
+              </button>
+            </div>
+          </form>
         </div>
-      </div>
 
-      <!-- Pengaturan WA & Push GitHub -->
-      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-5 h-fit">
-        <div>
-          <h3 class="font-bold text-sm text-white mb-2">Nomor WA Admin</h3>
-          <input type="text" id="waInput" value="6282371729760"
-            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
-        </div>
-        <hr class="border-slate-700" />
-        <div class="space-y-2">
-          <h3 class="font-bold text-sm text-white">Commit Langsung ke GitHub (Opsional)</h3>
-          <p class="text-[11px] text-slate-400">Token dipakai hanya di memori sesi (tidak ikut tersimpan ke repo).</p>
-          <input type="text" id="ghOwner" value="vektorzero0-dev" placeholder="Owner"
-            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
-          <input type="text" id="ghRepo" value="EduVault-Pro" placeholder="Repo"
-            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
-          <input type="text" id="ghBranch" value="main" placeholder="Branch"
-            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
-          <input type="password" id="ghToken" placeholder="Fine-grained PAT (Contents: Read & write)"
-            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
-          <button onclick="commitToGitHub()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition">
-            Push data/items.json ke GitHub
+        <!-- PENGATURAN ADMIN -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-bold text-white">Pengaturan Admin</h2>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Nama Admin</label>
+            <input
+              id="adminNameInput"
+              type="text"
+              placeholder="Zeeo"
+              class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Nomor WA Admin</label>
+            <input
+              id="waInput"
+              type="text"
+              placeholder="6282371729760"
+              class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white"
+            />
+          </div>
+          <button
+            type="button"
+            onclick="saveCatalogMeta()"
+            class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white"
+          >
+            Simpan Pengaturan
           </button>
         </div>
-      </div>
-    </main>
+      </section>
+
+      <!-- KOLOM KANAN: TABEL + IMPOR/EKSPOR -->
+      <section class="lg:col-span-2 space-y-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-sm font-bold text-white">Daftar Konten</h2>
+            <button
+              type="button"
+              onclick="clearDraftCatalog()"
+              class="text-[11px] font-semibold text-amber-400 hover:text-amber-300"
+            >
+              <i class="fa-solid fa-rotate-left mr-1"></i>Reset Draft ke File Server
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400">
+                  <th class="py-2 pr-2">Judul & Kategori</th>
+                  <th class="py-2">Tipe</th>
+                  <th class="py-2 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- IMPORT / BACKUP JSON -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <h2 class="text-sm font-bold text-white">Import & Backup Data (Tanpa Token GitHub)</h2>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">
+              Upload file <code class="text-emerald-400">items.json</code>
+            </label>
+            <input
+              type="file"
+              accept="application/json"
+              onchange="importJsonFile(event)"
+              class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-emerald-400 hover:file:bg-slate-700"
+            />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">
+              Atau Tempel JSON Massal
+            </label>
+            <textarea
+              id="bulkJsonInput"
+              rows="5"
+              placeholder='{"whatsapp":"6282371729760","adminName":"Zeeo","items":[...]}'
+              class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-200 font-mono"
+            ></textarea>
+            <div class="flex flex-wrap gap-2 mt-2">
+              <button
+                type="button"
+                onclick="importJsonTextarea()"
+                class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white"
+              >
+                Impor JSON dari Teks
+              </button>
+              <button
+                type="button"
+                onclick="downloadJson()"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white"
+              >
+                Download items.json Terbaru
+              </button>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400">
+            Alur publikasi: tambah/edit item → klik <strong>Download items.json</strong> → timpa file
+            <code class="text-slate-200">data/items.json</code> di GitHub atau Cloudflare Pages.
+          </p>
+        </div>
+      </section>
+    </div>
   </div>
 
   <script src="./assets/admin.js"></script>
