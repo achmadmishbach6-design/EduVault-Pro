@@ -1,6 +1,6 @@
 const ADMIN_AUTH = {
   user: "zeeo",
-  passHash: "admin1234" // ganti hash sesuai password kamu
+  pass: "admin1234"
 };
 
 const STORAGE_KEY = "eduvault_draft_catalog";
