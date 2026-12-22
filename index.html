@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduVault Pro — Pusat Video & Perangkat Ajar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; }
+    .gradient-hero { background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #d97706 100%); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-amber-500 flex items-center justify-center text-white shadow-md">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg leading-tight text-emerald-950">EduVault <span class="text-amber-600">Pro</span></h1>
+          <p class="text-[11px] font-medium text-slate-500 -mt-0.5">Media & Perangkat Pembelajaran</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="subscriptionBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+          <i class="fa-solid fa-lock text-[10px]"></i> Akun Gratis
+        </span>
+        <button onclick="openModal('subscribeModal')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white shadow-sm transition">
+          <i class="fa-brands fa-whatsapp text-sm"></i> Berlangganan
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="gradient-hero text-white py-12 sm:py-16 px-4 text-center">
+    <div class="max-w-7xl mx-auto">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-amber-200 text-xs font-semibold mb-4 border border-white/20">
+        <i class="fa-solid fa-sparkles mr-1"></i> Terintegrasi Kurikulum Merdeka
+      </span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
+        Pusat Video Ajar & Perangkat <span class="text-amber-300">Siap Pakai</span>
+      </h2>
+      <p class="text-emerald-100 max-w-2xl mx-auto text-sm sm:text-base mb-8">
+        Tonton video YouTube pilihan (Story Book dan Media Ajar) gratis, serta unduh perangkat pembelajaran (TP, ATP, Modul Ajar, KKTP) setelah aktivasi langganan.
+      </p>
+      <div class="max-w-xl mx-auto relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input type="text" id="searchInput" oninput="renderContent()" placeholder="Cari judul video, modul ajar, TP, ATP..."
+          class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-slate-800 placeholder-slate-400 shadow-xl focus:outline-none focus:ring-4 focus:ring-amber-400/50 text-sm" />
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+      <div class="inline-flex bg-slate-200/80 p-1 rounded-xl">
+        <button onclick="switchTab('all')" id="tab-all" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-emerald-900 shadow-sm transition">Semua</button>
+        <button onclick="switchTab('video')" id="tab-video" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-900 transition"><i class="fa-brands fa-youtube text-red-600 mr-1"></i> Video</button>
+        <button onclick="switchTab('doc')" id="tab-doc" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-900 transition"><i class="fa-solid fa-file-arrow-down text-emerald-600 mr-1"></i> Perangkat Ajar</button>
+      </div>
+      <select id="categoryFilter" onchange="renderContent()" class="w-full sm:w-auto px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700">
+        <option value="all">Semua Kategori</option>
+        <option value="Story Book">Story Book</option>
+        <option value="Media Ajar">Media Ajar</option>
+        <option value="TP & ATP">TP & ATP</option>
+        <option value="Modul Ajar">Modul Ajar</option>
+        <option value="Asesmen / KKTP">Asesmen / KKTP</option>
+      </select>
+    </div>
+
+    <div id="contentGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="emptyState" class="hidden text-center py-16">
+      <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+      <h3 class="font-bold text-slate-700">Belum ada data yang sesuai</h3>
+    </div>
+  </main>
+
+  <footer class="bg-emerald-950 text-emerald-100 py-8 px-4 border-t border-emerald-900 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-bold text-white text-sm">EduVault Pro &copy; 2026</p>
+        <p class="text-xs text-emerald-300 mt-0.5">Dikembangkan oleh <span class="text-amber-400 font-semibold">Zeeo (Vektor Zero - Dev)</span></p>
+      </div>
+      <a id="footerWaLink" href="https://wa.me/6282371729760" target="_blank" rel="noopener"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold transition border border-emerald-700">
+        <i class="fa-brands fa-whatsapp text-amber-400 text-base"></i> Hubungi Admin: 0823-7172-9760
+      </a>
+    </div>
+  </footer>
+
+  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="flex justify-between items-center p-4 border-b border-slate-100">
+        <h3 id="videoModalTitle" class="font-bold text-slate-800 truncate pr-4">Preview Video</h3>
+        <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="aspect-video bg-black"><iframe id="youtubePlayer" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe></div>
+    </div>
+  </div>
+
+  <div id="subscribeModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="gradient-hero p-6 text-white text-center relative">
+        <button onclick="closeModal('subscribeModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-400 text-emerald-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-crown text-2xl"></i></div>
+        <h3 class="text-xl font-extrabold">Akses Penuh Perangkat Ajar</h3>
+        <p class="text-emerald-100 text-xs mt-1">Hubungi Admin Zeeo untuk aktivasi akses unduhan.</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <a id="waSubscribeLink" href="#" target="_blank" rel="noopener" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Hubungi Admin Zeeo (0823-7172-9760)
+        </a>
+        <div class="pt-4 border-t border-slate-100">
+          <label class="block text-xs font-semibold text-slate-500 mb-1.5">Punya Kode Aktivasi?</label>
+          <div class="flex gap-2">
+            <input type="text" id="activationCodeInput" placeholder="Contoh: ZEEO-PRO-2026" class="flex-grow px-3 py-2 rounded-lg border border-slate-300 text-xs uppercase" />
+            <button onclick="activateSubscription()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">Aktifkan</button>
+          </div>
+          <p id="activationError" class="text-[11px] text-red-600 mt-1 hidden"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

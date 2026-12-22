@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — EduVault Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+  <!-- Layar Login Admin -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-8 max-w-sm w-full shadow-2xl">
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-lg">
+          <i class="fa-solid fa-shield-halved text-2xl"></i>
+        </div>
+        <h1 class="text-xl font-extrabold text-white">EduVault Admin</h1>
+        <p class="text-xs text-slate-400 mt-1">Gerbang UI lokal (bukan autentikasi server)</p>
+      </div>
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Username</label>
+          <input type="text" id="loginUser" required autocomplete="username"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">PIN / Password</label>
+          <input type="password" id="loginPass" required autocomplete="current-password"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <p id="loginErr" class="text-xs text-red-400 hidden"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm text-white transition">
+          Masuk Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard Admin -->
+  <div id="dashboardScreen" class="hidden min-h-screen flex flex-col">
+    <header class="bg-slate-800 border-b border-slate-700 px-6 py-4 flex flex-wrap gap-3 justify-between items-center">
+      <div>
+        <h1 class="font-bold text-white text-base">
+          <i class="fa-solid fa-shield-halved text-emerald-400 mr-2"></i>EduVault Admin Panel
+        </h1>
+        <p class="text-[11px] text-slate-400">
+          Publikasi ke GitHub Pages via <span class="text-amber-400 font-semibold">data/items.json</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="downloadJson()" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
+          <i class="fa-solid fa-file-export mr-1"></i> Download items.json
+        </button>
+        <a href="./index.html" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold transition">
+          Lihat Web User
+        </a>
+        <button onclick="logout()" class="px-3.5 py-2 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white text-xs font-bold transition">
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-8 flex-grow">
+      <!-- Form & Tabel Konten -->
+      <div class="lg:col-span-2 bg-slate-800 border border-slate-700 rounded-2xl p-6">
+        <h2 class="font-bold text-lg text-white mb-4">Kelola Video & Perangkat Ajar</h2>
+        <form id="itemForm" onsubmit="saveItem(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <input type="hidden" id="editId" />
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Tipe</label>
+            <select id="itemType" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm">
+              <option value="video">Video YouTube (Gratis)</option>
+              <option value="doc">Perangkat Ajar (Premium)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Kategori</label>
+            <select id="itemCategory" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm">
+              <option value="Story Book">Story Book</option>
+              <option value="Media Ajar">Media Ajar</option>
+              <option value="TP & ATP">TP & ATP</option>
+              <option value="Modul Ajar">Modul Ajar</option>
+              <option value="Asesmen / KKTP">Asesmen / KKTP</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-slate-400 mb-1">Judul</label>
+            <input type="text" id="itemTitle" required class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Jenjang / Kelas</label>
+            <input type="text" id="itemGrade" required placeholder="SD / SMP / SMA Fase E"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Link URL</label>
+            <input type="url" id="itemUrl" required placeholder="https://..."
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-slate-400 mb-1">Deskripsi</label>
+            <textarea id="itemDesc" rows="2" required class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex gap-2">
+            <button type="submit" id="saveBtn" class="flex-grow py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm transition">
+              Simpan Draft
+            </button>
+            <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm font-semibold transition">
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-700">
+              <tr>
+                <th class="pb-2">Judul</th>
+                <th class="pb-2">Tipe</th>
+                <th class="pb-2 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-700/50"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pengaturan WA & Push GitHub -->
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-5 h-fit">
+        <div>
+          <h3 class="font-bold text-sm text-white mb-2">Nomor WA Admin</h3>
+          <input type="text" id="waInput" value="6282371729760"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
+        </div>
+        <hr class="border-slate-700" />
+        <div class="space-y-2">
+          <h3 class="font-bold text-sm text-white">Commit Langsung ke GitHub (Opsional)</h3>
+          <p class="text-[11px] text-slate-400">Token dipakai hanya di memori sesi (tidak ikut tersimpan ke repo).</p>
+          <input type="text" id="ghOwner" value="vektorzero0-dev" placeholder="Owner"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
+          <input type="text" id="ghRepo" value="EduVault-Pro" placeholder="Repo"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
+          <input type="text" id="ghBranch" value="main" placeholder="Branch"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
+          <input type="password" id="ghToken" placeholder="Fine-grained PAT (Contents: Read & write)"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
+          <button onclick="commitToGitHub()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition">
+            Push data/items.json ke GitHub
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./assets/admin.js"></script>
+</body>
+</html>
