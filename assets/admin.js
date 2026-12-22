@@ -14,13 +14,6 @@ let catalogData = {
   items: []
 };
 
-async function sha256(text) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(buf))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   if (sessionStorage.getItem(SESSION_KEY) === "1") {
     showDashboard();
@@ -29,14 +22,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("itemForm").addEventListener("submit", handleSaveItem);
 });
 
-async function handleLogin(e) {
+function handleLogin(e) {
   e.preventDefault();
   const user = document.getElementById("adminUser").value.trim();
   const pass = document.getElementById("adminPass").value;
   const errEl = document.getElementById("loginError");
-  const hash = await sha256(pass);
 
-  if (user === ADMIN_AUTH.user && hash === ADMIN_AUTH.passHash) {
+  if (user === ADMIN_AUTH.user && pass === ADMIN_AUTH.pass) {
     errEl.classList.add("hidden");
     sessionStorage.setItem(SESSION_KEY, "1");
     showDashboard();
