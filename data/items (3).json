@@ -1,0 +1,42 @@
+{
+  "whatsapp": "6282371729760",
+  "adminName": "Zeeo",
+  "items": [
+    {
+      "id": 1797967089518,
+      "type": "doc",
+      "category": "Modul Ajar",
+      "title": "Modul Ajar Al-Qur'an Hadits MTs Kelas VII",
+      "grade": "Mts Kelas VII",
+      "url": "",
+      "desc": "Modul Ajar Al-Qur'an Hadits MTs Kelas VII"
+    },
+    {
+      "id": 1797967060217,
+      "type": "video",
+      "category": "Story Book",
+      "title": "Rantai Makanan | IPAS #storybook #education #digitalisasipembelajaran",
+      "grade": "SD",
+      "url": "https://youtu.be/ta7a0qrkAnw",
+      "desc": "Rantai Makanan | IPAS #storybook #education #digitalisasipembelajaran"
+    },
+    {
+      "id": 1797967003802,
+      "type": "video",
+      "category": "Story Book",
+      "title": "Mengenal Asmaul Husna | PAI SD #digitalisasipembelajaran",
+      "grade": "SD",
+      "url": "https://youtu.be/j5K0KL8HAR0",
+      "desc": "Mengenal Asmaul Husna | PAI SD #digitalisasipembelajaran"
+    },
+    {
+      "id": 2,
+      "type": "doc",
+      "category": "Modul Ajar",
+      "title": "Modul Ajar Ekonomi Lengkap Fase E",
+      "grade": "SMA Kelas X",
+      "url": "",
+      "desc": "File .docx siap edit lengkap dengan LKPD dan asesmen."
+    }
+  ]
+}
