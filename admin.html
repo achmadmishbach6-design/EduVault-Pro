@@ -7,127 +7,235 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>body { font-family: "Plus Jakarta Sans", sans-serif; }</style>
+  <style>
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: #020617;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.12) 0px, transparent 50%);
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .input-pro {
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(71, 85, 105, 0.6);
+      transition: all 0.2s ease;
+    }
+    .input-pro:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
+<body class="text-slate-100 min-h-screen antialiased">
+
+  <!-- LOGIN SCREEN -->
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-8 shadow-2xl">
-      <div class="text-center mb-6">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-amber-500 mx-auto flex items-center justify-center text-slate-950 text-2xl font-extrabold mb-3">
+    <div class="glass rounded-3xl max-w-md w-full p-8 shadow-2xl">
+      <div class="text-center mb-7">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-400 to-amber-400 mx-auto flex items-center justify-center text-slate-950 text-2xl font-extrabold mb-4 shadow-lg shadow-emerald-500/20">
           <i class="fa-solid fa-shield-halved"></i>
         </div>
-        <h1 class="text-xl font-extrabold">Admin EduVault Pro</h1>
-        <p class="text-xs text-slate-400 mt-1">Kelola draf katalog & ekspor <code>data/items.json</code></p>
+        <h1 class="text-2xl font-extrabold tracking-tight text-white">EduVault <span class="text-amber-400">Pro</span></h1>
+        <p class="text-xs text-slate-400 mt-1.5">Console Admin &bull; Kelola katalog &amp; ekspor <code class="text-emerald-400">data/items.json</code></p>
       </div>
       <form id="loginForm" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Username</label>
-          <input type="text" id="adminUser" required class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="zeeo" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Username Admin</label>
+          <div class="relative">
+            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+            <input type="text" id="adminUser" required class="input-pro w-full pl-9 pr-4 py-2.5 rounded-xl text-sm text-white" placeholder="zeeo" />
+          </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
-          <input type="password" id="adminPass" required class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="••••••••" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+            <input type="password" id="adminPass" required class="input-pro w-full pl-9 pr-4 py-2.5 rounded-xl text-sm text-white" placeholder="••••••••" />
+          </div>
         </div>
-        <p id="loginError" class="text-xs text-rose-400 hidden"></p>
-        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm transition">Masuk Dashboard</button>
+        <p id="loginError" class="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-xl hidden"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition">
+          Masuk Dashboard
+        </button>
       </form>
-      <div class="mt-6 text-center"><a href="./index.html" class="text-xs text-slate-400 hover:text-emerald-400">&larr; Kembali ke Halaman Utama</a></div>
+      <div class="mt-6 text-center">
+        <a href="./index.html" class="text-xs text-slate-400 hover:text-emerald-400 transition">&larr; Kembali ke Katalog Guru</a>
+      </div>
     </div>
   </div>
 
+  <!-- DASHBOARD SCREEN -->
   <div id="dashboardScreen" class="hidden min-h-screen flex flex-col">
-    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-30">
+    <header class="glass sticky top-0 z-30 border-b border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center gap-3">
         <div class="flex items-center gap-3">
-          <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">ADMIN</span>
-          <h1 class="font-extrabold text-sm sm:text-base">EduVault Pro Manager</h1>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-amber-400 flex items-center justify-center text-slate-950 text-sm font-black shadow">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-sm sm:text-base leading-none text-white">EduVault <span class="text-amber-400">Pro</span></h1>
+            <p class="text-[10px] font-semibold tracking-wider uppercase text-emerald-400 mt-0.5">Admin Manager</p>
+          </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="downloadJson()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold"><i class="fa-solid fa-download mr-1"></i> Download items.json</button>
-          <a href="./index.html" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Lihat Web</a>
-          <button onclick="logout()" class="px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 text-xs font-semibold">Keluar</button>
+          <button onclick="downloadJson()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-600/20 transition">
+            <i class="fa-solid fa-download"></i><span class="hidden sm:inline">Download items.json</span>
+          </button>
+          <a href="./index.html" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700/70 transition">
+            <i class="fa-solid fa-arrow-up-right-from-square sm:mr-1"></i><span class="hidden sm:inline">Lihat Web</span>
+          </a>
+          <button onclick="logout()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold border border-rose-500/20 transition">
+            <i class="fa-solid fa-right-from-bracket sm:mr-1"></i><span class="hidden sm:inline">Keluar</span>
+          </button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="text-xs text-slate-300">
-          <span class="font-bold text-amber-300">Alur Lokal Tanpa API:</span> Edit draf di browser &rarr; klik <b>Download items.json</b> &rarr; timpa <code>data/items.json</code> di repository/host.
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+      <!-- STATS BAR -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="glass rounded-2xl p-4 flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-emerald-400 text-lg">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Katalog</p>
+            <p id="statTotal" class="text-2xl font-extrabold text-white">0</p>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4 flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-500/20 flex items-center justify-center text-rose-400 text-lg">
+            <i class="fa-brands fa-youtube"></i>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Video Gratis</p>
+            <p id="statVideo" class="text-2xl font-extrabold text-white">0</p>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-4 flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/20 flex items-center justify-center text-amber-400 text-lg">
+            <i class="fa-solid fa-file-word"></i>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Modul Premium (WA)</p>
+            <p id="statDoc" class="text-2xl font-extrabold text-white">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION TOOLBAR -->
+      <div class="glass rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Alur Lokal: edit draf &rarr; <b class="text-white">Download items.json</b> &rarr; timpa <code class="text-amber-300">data/items.json</code> di host.</span>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="resetDraftToFile()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Muat Ulang dari items.json</button>
-          <label class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-semibold cursor-pointer">
-            Import JSON
+          <button onclick="resetDraftToFile()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700 transition">
+            <i class="fa-solid fa-rotate mr-1"></i> Muat Ulang File
+          </button>
+          <label class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-semibold border border-amber-500/25 cursor-pointer transition">
+            <i class="fa-solid fa-file-import mr-1"></i> Import JSON
             <input type="file" id="importJsonInput" accept=".json,application/json" onchange="importJsonFile(event)" class="hidden" />
           </label>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 h-fit">
-          <h2 class="font-bold text-base mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-plus-circle text-emerald-400"></i> <span id="formTitle">Tambah / Edit Konten</span>
-          </h2>
-          <form id="itemForm" class="space-y-3">
+      <!-- MAIN GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- FORM CARD -->
+        <div class="lg:col-span-4 glass rounded-2xl p-6 h-fit">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="font-bold text-base flex items-center gap-2 text-white">
+              <i class="fa-solid fa-circle-plus text-emerald-400"></i>
+              <span id="formTitle">Tambah Konten</span>
+            </h2>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700">Draft</span>
+          </div>
+
+          <form id="itemForm" class="space-y-3.5" novalidate>
             <input type="hidden" id="itemId" />
             <div>
-              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Tipe</label>
-              <select id="itemType" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm">
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Tipe Konten</label>
+              <select id="itemType" class="input-pro w-full px-3 py-2.5 rounded-xl text-sm text-white">
                 <option value="video">Video YouTube (Gratis)</option>
-                <option value="doc">Perangkat Ajar (Premium • WA)</option>
+                <option value="doc">Perangkat Ajar (Premium &bull; WA)</option>
               </select>
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-400 mb-1">Kategori</label>
-              <select id="itemCategory" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm">
+              <select id="itemCategory" class="input-pro w-full px-3 py-2.5 rounded-xl text-sm text-white">
                 <option value="Modul Ajar">Modul Ajar</option>
                 <option value="Story Book">Story Book</option>
                 <option value="Media Ajar">Media Ajar</option>
-                <option value="TP & ATP">TP & ATP</option>
+                <option value="TP &amp; ATP">TP &amp; ATP</option>
                 <option value="Asesmen / KKTP">Asesmen / KKTP</option>
               </select>
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-400 mb-1">Judul</label>
-              <input type="text" id="itemTitle" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm" placeholder="Contoh: Modul Ajar Ekonomi Fase E" />
+              <input type="text" id="itemTitle" class="input-pro w-full px-3 py-2.5 rounded-xl text-sm text-white" placeholder="Contoh: Modul Ajar Ekonomi Fase E" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-400 mb-1">Jenjang / Kelas</label>
-              <input type="text" id="itemGrade" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm" placeholder="Contoh: SMA Kelas X" />
+              <input type="text" id="itemGrade" class="input-pro w-full px-3 py-2.5 rounded-xl text-sm text-white" placeholder="Contoh: SMA Kelas X" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-400 mb-1">URL (Wajib untuk Video, opsional untuk Premium)</label>
-              <input type="url" id="itemUrl" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm" placeholder="https://youtube.com/... (kosongkan untuk modul premium)" />
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">URL (Wajib untuk Video, kosongkan untuk Premium)</label>
+              <input type="text" id="itemUrl" class="input-pro w-full px-3 py-2.5 rounded-xl text-sm text-white" placeholder="https://youtube.com/... atau kosongkan" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-400 mb-1">Deskripsi Singkat</label>
-              <textarea id="itemDesc" rows="3" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm" placeholder="Ringkasan isi perangkat atau video..."></textarea>
+              <textarea id="itemDesc" rows="3" class="input-pro w-full px-3 py-2.5 rounded-xl text-sm text-white" placeholder="Ringkasan isi perangkat atau video..."></textarea>
             </div>
-            <div class="flex gap-2 pt-2">
-              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm">Simpan Draft</button>
-              <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm">Reset</button>
+            <p id="formFeedback" class="text-xs text-rose-300 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-xl hidden"></p>
+            <div class="flex gap-2 pt-1">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition">
+                <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Draft
+              </button>
+              <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition">
+                Reset
+              </button>
             </div>
           </form>
         </div>
 
-        <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6">
-          <div class="flex justify-between items-center mb-4">
-            <h2 class="font-bold text-base">Daftar Katalog (<span id="itemCount">0</span>)</h2>
-            <span id="saveStatus" class="text-xs text-emerald-400"></span>
+        <!-- TABLE CARD -->
+        <div class="lg:col-span-8 glass rounded-2xl p-6 flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="font-bold text-base text-white">Daftar Katalog (<span id="itemCount">0</span>)</h2>
+              <span id="saveStatus" class="text-[11px] text-emerald-400"></span>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+              <input type="text" id="adminSearch" oninput="renderTable()" placeholder="Cari judul / kategori..."
+                class="input-pro w-full pl-8 pr-3 py-2 rounded-xl text-xs text-white" />
+            </div>
           </div>
-          <div class="overflow-x-auto">
+
+          <div class="overflow-x-auto flex-grow">
             <table class="w-full text-left text-xs">
-              <thead class="text-slate-400 border-b border-slate-800">
+              <thead class="text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-800">
                 <tr>
-                  <th class="py-2.5 pr-3">Judul</th>
-                  <th class="py-2.5 px-3">Tipe</th>
-                  <th class="py-2.5 px-3">Kategori</th>
-                  <th class="py-2.5 pl-3 text-right">Aksi</th>
+                  <th class="py-3 pr-3">Konten</th>
+                  <th class="py-3 px-3">Tipe</th>
+                  <th class="py-3 px-3">Kategori</th>
+                  <th class="py-3 pl-3 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="itemsTableBody" class="divide-y divide-slate-800/80"></tbody>
+              <tbody id="itemsTableBody" class="divide-y divide-slate-800/70"></tbody>
             </table>
+            <div id="tableEmpty" class="hidden text-center py-12 text-slate-500 text-xs">
+              <i class="fa-solid fa-folder-open text-3xl mb-2 block text-slate-700"></i>
+              Belum ada konten yang cocok.
+            </div>
           </div>
         </div>
       </div>
