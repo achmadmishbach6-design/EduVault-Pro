@@ -3,6 +3,15 @@
   "adminName": "Zeeo",
   "items": [
     {
+      "id": 1798015703651,
+      "type": "video",
+      "category": "Story Book",
+      "title": "Memahami Konsep Dasar Ekonomi",
+      "grade": "SMA Kelas X",
+      "url": "https://youtu.be/bMFbUERE03s",
+      "desc": "StoryBook Ekonomi SMA Kelas X ,\"Memahami Konsep Dasar Ekonomi\""
+    },
+    {
       "id": 1797967089518,
       "type": "doc",
       "category": "Modul Ajar",
