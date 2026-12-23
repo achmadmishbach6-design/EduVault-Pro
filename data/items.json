@@ -3,6 +3,24 @@
   "adminName": "Zeeo",
   "items": [
     {
+      "id": 1798065938602,
+      "type": "video",
+      "category": "Story Book",
+      "title": "Menjelajah Dunia Makhluk Hidup | IPAS Kelas 2",
+      "grade": "SD Kelas 2",
+      "url": "https://youtu.be/W24eS2wiNBQ",
+      "desc": "StoryBook IPAS Kelas 2| Menjelajah Dunia Makhluk Hidud"
+    },
+    {
+      "id": 1798065836356,
+      "type": "video",
+      "category": "Story Book",
+      "title": "Wujud Benda | IPAS Kelas 2",
+      "grade": "SD Kelas 2",
+      "url": "https://youtu.be/fGB36v1ycsE",
+      "desc": "StoryBook IPAS Kelas 2 | Wujud Benda"
+    },
+    {
       "id": 1798015703651,
       "type": "video",
       "category": "Story Book",
